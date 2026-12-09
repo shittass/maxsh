@@ -1,0 +1,10 @@
+[package]
+name = "maxsh-lang"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+maxcore-os.workspace = true
+maxcore-pipe.workspace = true
+maxgrep-core.workspace = true
+memchr.workspace = true

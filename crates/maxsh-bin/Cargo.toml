@@ -1,0 +1,22 @@
+[package]
+name = "maxsh-bin"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "maxsh"
+path = "src/main.rs"
+
+[dependencies]
+maxcore-os.workspace = true
+maxcore-pipe.workspace = true
+maxgrep-core.workspace = true
+maxsh-lang.workspace = true
+maxsh-builtins.workspace = true
+maxsh-daemon.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

@@ -1,0 +1,77 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/maxcore-os",
+    "crates/maxgrep-core",
+    "crates/maxcore-pipe",
+    "crates/maxsh-lang",
+    "crates/maxsh-builtins",
+    "crates/maxsh-daemon",
+    "crates/maxsh-bin",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+memchr = "2"
+aho-corasick = "1"
+regex-automata = "0.4"
+regex-syntax = "0.8"
+ignore = "0.4"
+flate2 = "1"
+encoding_rs = "0.8"
+libc = "0.2"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_System_WindowsProgramming",
+    "Wdk_Foundation",
+    "Wdk_Storage_FileSystem",
+    "Wdk_System_IO",
+    "Wdk_System_SystemInformation",
+] }
+
+maxcore-os = { path = "crates/maxcore-os" }
+maxgrep-core = { path = "crates/maxgrep-core" }
+maxcore-pipe = { path = "crates/maxcore-pipe" }
+maxsh-lang = { path = "crates/maxsh-lang" }
+maxsh-builtins = { path = "crates/maxsh-builtins" }
+maxsh-daemon = { path = "crates/maxsh-daemon" }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+# Keep hot-path SIMD, regex, OS bypass, and zero-copy pipe crates at opt-level = 3
+[profile.release.package.maxgrep-core]
+opt-level = 3
+[profile.release.package.maxcore-os]
+opt-level = 3
+[profile.release.package.maxcore-pipe]
+opt-level = 3
+[profile.release.package.memchr]
+opt-level = 3
+[profile.release.package.aho-corasick]
+opt-level = 3
+[profile.release.package.regex-automata]
+opt-level = 3

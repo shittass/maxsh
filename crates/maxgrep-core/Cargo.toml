@@ -1,0 +1,29 @@
+[package]
+name = "maxgrep-core"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "maxgrep"
+path = "src/lib.rs"
+
+[features]
+default = []
+pcre2 = ["dep:pcre2"]
+
+[dependencies]
+aho-corasick.workspace = true
+encoding_rs.workspace = true
+flate2.workspace = true
+ignore.workspace = true
+memchr.workspace = true
+pcre2 = { version = "0.2", optional = true }
+regex-automata.workspace = true
+regex-syntax.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+maxcore-os.workspace = true
+windows-sys.workspace = true

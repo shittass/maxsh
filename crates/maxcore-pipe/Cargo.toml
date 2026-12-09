@@ -1,0 +1,14 @@
+[package]
+name = "maxcore-pipe"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+maxcore-os.workspace = true
+memchr.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

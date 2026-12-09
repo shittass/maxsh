@@ -1,0 +1,10 @@
+maxsh v0.1.0 — High-Performance Single-EXE POSIX.1-2024 + Bash + maxgrep Shell for Windows
+License: GPL-3.0-only (full text in LICENSE)
+Source: https://github.com/shittass/maxsh
+
+maxsh.exe (also drop-in compatible as flash-sh.exe for dsh-flash-presets / fl-bash 1.0.3)
+Target: x86_64-pc-windows-gnu
+SHA-256: c1603260225bffc30f1667df0e257780863e0ec1a4d4c64f0b3809e897ac10bc
+
+Statically links 29 permissive third-party Rust crates (MIT / Zlib / BSD-3-Clause / Unlicense).
+See THIRD_PARTY_LICENSES.md and THIRD_PARTY_LICENSE_TEXTS.txt for the full inventory and license texts.

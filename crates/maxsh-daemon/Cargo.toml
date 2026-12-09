@@ -1,0 +1,17 @@
+[package]
+name = "maxsh-daemon"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+maxcore-os.workspace = true
+maxcore-pipe.workspace = true
+maxgrep-core.workspace = true
+maxsh-lang.workspace = true
+maxsh-builtins.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
